@@ -16,7 +16,7 @@ permissions:
 jobs:
   quality:
     name: Lint · Typecheck · Unit tests
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -42,7 +42,7 @@ jobs:
   e2e:
     name: E2E (Playwright)
     needs: quality
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -62,7 +62,7 @@ jobs:
   build:
     name: Build
     needs: quality
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -81,7 +81,7 @@ jobs:
     name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [build, e2e]
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     permissions:
       pages: write
       id-token: write
